@@ -913,6 +913,29 @@ public:
   }
 };
 
+// minixrs target
+template <typename Target>
+class LLVM_LIBRARY_VISIBILITY MinixRSTargetInfo : public OSTargetInfo<Target> {
+protected:
+  void getOSDefines(const LangOptions &Opts, const llvm::Triple &Triple,
+                    MacroBuilder &Builder) const override {
+    Builder.defineMacro("__minixrs__");
+    Builder.defineMacro("__minixrs");
+    Builder.defineMacro("__unix__");
+    Builder.defineMacro("__unix");
+    // Redundant with InitPreprocessor's isOSBinFormatELF() path, which covers
+    // this target already. Stated anyway so the OS is self-describing rather
+    // than dependent on a fallback.
+    Builder.defineMacro("__ELF__");
+  }
+
+public:
+  MinixRSTargetInfo(const llvm::Triple &Triple, const TargetOptions &Opts)
+      : OSTargetInfo<Target>(Triple, Opts) {
+    this->WIntType = TargetInfo::UnsignedInt;
+  }
+};
+
 // WebAssembly target
 template <typename Target>
 class LLVM_LIBRARY_VISIBILITY WebAssemblyOSTargetInfo
