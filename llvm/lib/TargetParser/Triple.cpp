@@ -341,6 +341,8 @@ StringRef Triple::getOSTypeName(OSType Kind) {
   case Vulkan: return "vulkan";
   case CheriotRTOS:
     return "cheriotrtos";
+  case MinixRS:
+    return "minixrs";
   }
 
   llvm_unreachable("Invalid OSType");
@@ -754,6 +756,11 @@ static Triple::OSType parseOS(StringRef OSName) {
       .StartsWith("serenity", Triple::Serenity)
       .StartsWith("vulkan", Triple::Vulkan)
       .StartsWith("cheriotrtos", Triple::CheriotRTOS)
+      // Matching is by prefix: nothing above is a prefix of "minixrs". If a
+      // future rebase reintroduces a "minix" arm (deleted upstream in
+      // 24eaf7858b46), it must be ordered *after* this one, or "minix" would
+      // shadow the longer name.
+      .StartsWith("minixrs", Triple::MinixRS)
       .Default(Triple::UnknownOS);
 }
 

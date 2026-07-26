@@ -252,7 +252,8 @@ public:
     Serenity,
     Vulkan, // Vulkan SPIR-V
     CheriotRTOS,
-    LastOSType = CheriotRTOS
+    MinixRS, // minixrs
+    LastOSType = MinixRS
   };
   enum EnvironmentType {
     UnknownEnvironment,
@@ -785,6 +786,8 @@ public:
   bool isOSSerenity() const {
     return getOS() == Triple::Serenity;
   }
+
+  bool isOSMinixRS() const { return getOS() == Triple::MinixRS; }
 
   /// Tests whether the OS uses the ELF binary format.
   bool isOSBinFormatELF() const {
